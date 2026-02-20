@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Events — Mission Africa Charitable Foundation</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--green:#0F3F2E;--mid:#2E7D4F;--sand:#6FBF4A;--cream:#F2EFE8;}
+  
+  body.menu-open{overflow:hidden;}
+  h1,h2,h3,h4{font-family:'Playfair Display',serif;}
+  .btn-dark{background:var(--green);color:#fff;position:relative;overflow:hidden;transition:all .25s;}
+  .btn-dark::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.1);transform:scaleX(0);transform-origin:left;transition:transform .3s;}
+  .btn-dark:hover::after{transform:scaleX(1);}
+  .btn-dark:hover{background:#1E5B3C;transform:translateY(-2px);box-shadow:0 8px 24px rgba(15,63,46,.35);}
+  .logo-circle{width:56px;height:56px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;transition:transform .5s;}
+  .logo-circle img{width:100%;height:100%;object-fit:cover;}
+  .logo-circle:hover{transform:rotate(360deg) scale(1.1);}
+  .brand-lockup{display:flex;flex-direction:column;line-height:1.04;}
+  .brand-title{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(.92rem,1.3vw,1.08rem);letter-spacing:.02em;color:#0F3F2E;}
+  .brand-subtitle{font-family:'Lato',sans-serif;font-weight:700;font-size:clamp(.52rem,.9vw,.66rem);letter-spacing:.22em;text-transform:uppercase;color:#4b5563;}
+  @media(max-width:480px){.brand-subtitle{letter-spacing:.16em;}}
+  .hamburger span{display:block;width:24px;height:2px;background:#0F3F2E;border-radius:2px;transition:all .3s;}
+  
+  .card-shadow{box-shadow:0 2px 12px rgba(0,0,0,.08);}
+  @keyframes navSlide{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}
+  @keyframes heroLine1{from{opacity:0;transform:translateX(-70px)}to{opacity:1;transform:none}}
+  @keyframes heroLine2{from{opacity:0;transform:translateX(-70px)}to{opacity:1;transform:none}}
+  @keyframes heroPara{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  @keyframes heroZoomOut{from{background-size:125%;background-position:center 18%}to{background-size:100%;background-position:center}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+  @keyframes floatSlow{0%,100%{transform:translateY(0)}50%{transform:translateY(-22px)}}
+  @keyframes pulseGlow{0%,100%{box-shadow:0 0 0 0 rgba(46,125,79,.5)}50%{box-shadow:0 0 0 14px rgba(46,125,79,0)}}
+  @keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+  .reveal{opacity:0;transform:translateY(44px);transition:opacity .72s cubic-bezier(.22,1,.36,1),transform .72s cubic-bezier(.22,1,.36,1);}
+  .reveal.reveal-left{transform:translateX(-56px);}.reveal.reveal-right{transform:translateX(56px);}.reveal.reveal-scale{transform:scale(.88);}
+  .reveal.visible{opacity:1!important;transform:none!important;}
+  .stagger>.reveal:nth-child(1){transition-delay:.04s}.stagger>.reveal:nth-child(2){transition-delay:.14s}.stagger>.reveal:nth-child(3){transition-delay:.24s}.stagger>.reveal:nth-child(4){transition-delay:.34s}.stagger>.reveal:nth-child(5){transition-delay:.44s}.stagger>.reveal:nth-child(6){transition-delay:.54s}
+  .page-hero{position:relative;min-height:420px;display:flex;align-items:center;background-size:115%;background-position:center;overflow:hidden;animation:heroZoomOut 3.5s ease-out forwards;}
+  .page-hero::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(15,63,46,.9) 0%,rgba(46,125,79,.6) 100%);}
+  .hero-line1{animation:heroLine1 1s cubic-bezier(.22,1,.36,1) .25s both;}
+  .hero-line2{animation:heroLine2 1s cubic-bezier(.22,1,.36,1) .5s both;}
+  .hero-para{animation:heroPara .9s ease .8s both;}
+  nav{animation:navSlide .65s cubic-bezier(.22,1,.36,1) both;}
+  .float-1{animation:float 6.5s ease-in-out infinite;}
+  .float-2{animation:floatSlow 9s ease-in-out 2s infinite;}
+  .shimmer-text{background:linear-gradient(90deg,#0F3F2E 25%,#2E7D4F 50%,#0F3F2E 75%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 4.5s linear infinite;}
+  /* Cards */
+  .event-feature{background:white;border-radius:20px;overflow:hidden;transition:transform .35s,box-shadow .35s;}
+  .event-feature:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(0,0,0,.13);}
+  .event-feature img,.past-card img{transition:transform .5s ease;}
+  .event-feature:hover img{transform:scale(1.05);}
+  .event-row{background:white;border-radius:14px;display:flex;overflow:hidden;transition:transform .3s,box-shadow .3s;}
+  .event-row:hover{transform:translateX(5px);box-shadow:0 12px 32px rgba(0,0,0,.1);}
+  .past-card{background:white;border-radius:16px;overflow:hidden;transition:transform .35s,box-shadow .35s;}
+  .past-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.12);}
+  .past-card:hover img{transform:scale(1.06);}
+  .cal-badge{width:62px;min-height:72px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;padding:8px 6px;background:#0F3F2E;}
+  .past-stamp{position:absolute;top:10px;left:10px;padding:4px 10px;border-radius:20px;font-size:10px;font-weight:700;color:#6FBF4A;background:rgba(10,15,30,.7);backdrop-filter:blur(6px);}
+  /* Countdown */
+  .cd-box{background:white;border-radius:12px;padding:12px 14px;text-align:center;min-width:58px;box-shadow:0 2px 10px rgba(0,0,0,.08);}
+  .cd-num{font-size:22px;font-weight:700;color:#0F3F2E;font-family:'Playfair Display',serif;}
+  /* Tabs */
+  .tab-pill{padding:10px 26px;border-radius:30px;font-size:13px;font-weight:700;cursor:pointer;transition:all .25s;border:2px solid #D6DEE8;color:#6b7280;background:white;}
+  .tab-pill.active{background:#0F3F2E;color:white;border-color:#0F3F2E;box-shadow:0 4px 16px rgba(15,63,46,.25);}
+  .tab-pill:hover:not(.active){border-color:#2E7D4F;color:#2E7D4F;}
+  /* Progress */
+  #scroll-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(to right,#0F3F2E,#2E7D4F,#6FBF4A);z-index:9999;width:0%;}
+  #back-to-top{position:fixed;bottom:28px;right:28px;width:46px;height:46px;border-radius:50%;background:#0F3F2E;color:white;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transform:translateY(20px);transition:opacity .35s,transform .35s;z-index:999;box-shadow:0 4px 18px rgba(15,63,46,.4);}
+  #back-to-top.show{opacity:1;transform:none;}
+  #back-to-top:hover{background:#2E7D4F;animation:pulseGlow 1.5s ease infinite;}
+  .desktop-nav a:not(.btn-dark){position:relative;}
+  .desktop-nav a:not(.btn-dark)::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;background:#2E7D4F;transition:width .3s;}
+  .desktop-nav a:not(.btn-dark):hover::after{width:100%;}
+  #mobile-menu{display:none;position:fixed;top:72px;left:0;right:0;max-height:calc(100vh - 72px);overflow-y:auto;z-index:60;}
+  #mobile-menu.open{display:flex;flex-direction:column;}
+  .hamburger{display:none;cursor:pointer;flex-direction:column;gap:5px;}
+  .hamburger span{display:block;width:24px;height:2px;background:#0F3F2E;border-radius:2px;transition:all .3s;}
+  @media(max-width:768px){.hamburger{display:flex;}.desktop-nav{display:none !important;}}
+  .wave-divider{position:absolute;bottom:-1px;left:0;width:100%;line-height:0;}</style>
+</head>
+<body>
+<div id="scroll-progress"></div>
+<div id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</div>
+
+<!-- NAV -->
+<nav class="bg-white shadow-sm px-5 md:px-8 py-3 flex items-center justify-between sticky top-0 z-50">
+  <a href="index.html" class="flex items-center gap-3">
+    <div class="logo-circle"><img src="assets/images/mission-africa.png" alt="Mission Africa logo"></div>
+    <div class="brand-lockup"><div class="brand-title">Mission Africa</div><div class="brand-subtitle">Charitable Foundation</div></div>
+  </a>
+  <div class="desktop-nav flex items-center gap-6 lg:gap-8">
+    <a href="index.html" style="font-size:14px;" class="text-gray-600">Home</a>
+    <a href="about.html" style="font-size:14px;" class="text-gray-600">About Us</a>
+    <a href="programs.html" style="font-size:14px;" class="text-gray-600">Programs</a>
+    <a href="events.html" style="font-size:14px;" class="font-semibold text-gray-900">Events</a>
+    <a href="news.html" style="font-size:14px;" class="text-gray-600">Blog</a>
+    <a href="volunteer.html" style="font-size:14px;" class="text-gray-600 hover:text-gray-900">Volunteer</a>
+    <a href="donate.html" class="btn-dark px-5 py-2 rounded-md text-sm font-semibold">Donate</a>
+  </div>
+  <button class="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div id="mobile-menu" class="bg-white border-t border-gray-100 flex-col px-6 py-4 gap-4 z-40 shadow-md">
+  <a href="index.html" class="text-gray-600 text-sm">Home</a>
+  <a href="about.html" class="text-gray-600 text-sm">About Us</a>
+  <a href="programs.html" class="text-gray-600 text-sm">Programs</a>
+  <a href="events.html" class="font-semibold text-sm text-gray-900">Events</a>
+  <a href="news.html" class="text-gray-600 text-sm">Blog</a>
+  <a href="volunteer.html" class="text-gray-600 text-sm">Volunteer</a>
+  <a href="donate.html" class="btn-dark px-5 py-2 rounded-md text-sm font-semibold text-center">Donate</a>
+</div>
+
+<!-- HERO -->
+<section class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=1400&q=80');">
+  <div class="absolute top-8 right-12 opacity-10 float-1 hidden md:block">
+    <svg viewBox="0 0 200 200" width="180" height="180" fill="none"><circle cx="100" cy="100" r="90" stroke="white" stroke-width="2" stroke-dasharray="12 8"/><circle cx="100" cy="100" r="55" stroke="white" stroke-width="1.5"/></svg>
+  </div>
+  <div class="relative z-10 px-6 sm:px-12 md:px-20 py-20 max-w-3xl">
+    <div class="hero-line1 mb-3"><span class="text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full" style="background:rgba(111,191,74,.2);color:#6FBF4A;border:1px solid rgba(111,191,74,.4);">What's On</span></div>
+    <h1 class="hero-line2 text-4xl md:text-6xl font-bold text-white leading-tight mb-6">Community <span style="color:#6FBF4A;">Events</span></h1>
+    <p class="hero-para text-gray-200 text-sm md:text-base leading-relaxed max-w-xl">Join our fundraisers, ceremonies, and campaigns — or look back at the moments that shaped our story.</p>
+    <div class="hero-para mt-8 flex items-center gap-2 text-xs text-gray-300">
+      <a href="index.html" class="hover:text-white">Home</a><span>›</span><span style="color:#6FBF4A;">Events</span>
+    </div>
+  </div>
+  <div class="wave-divider">
+    <svg viewBox="0 0 1440 90" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="display:block;width:100%;height:90px;">
+      <path d="M0,50 C180,10 360,80 540,40 C720,0 900,70 1080,35 C1260,5 1380,60 1440,45 L1440,90 L0,90 Z" fill="#F2EFE8"/>
+    </svg>
+  </div>
+</section>
+
+<!-- TAB SWITCHER -->
+<section style="background:#F2EFE8;" class="pt-10 pb-0 px-5 md:px-8">
+  <div class="max-w-5xl mx-auto flex justify-center gap-3 flex-wrap">
+    <button class="tab-pill active" id="btn-upcoming" onclick="switchTab('upcoming')">📅 Upcoming Events</button>
+    <button class="tab-pill" id="btn-past" onclick="switchTab('past')">🗓 Past Events</button>
+  </div>
+</section>
+
+<!-- ===================== UPCOMING ===================== -->
+<div id="pane-upcoming">
+
+  <!-- Featured -->
+  <section class="py-10 px-5 md:px-8" style="background:#F2EFE8;">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-8">
+        <p class="reveal text-xs font-semibold tracking-widest uppercase mb-2" style="color:#2E7D4F;">Don't Miss It</p>
+        <h2 class="reveal shimmer-text text-3xl md:text-4xl font-bold">Featured Upcoming Event</h2>
+      </div>
+      <div class="reveal event-feature card-shadow">
+        <div class="grid grid-cols-1 md:grid-cols-2">
+          <div style="overflow:hidden;min-height:300px;position:relative;">
+            <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=700&q=80" alt="Annual Gala" class="w-full h-full object-cover" style="min-height:300px;">
+            <div style="position:absolute;top:16px;left:16px;padding:6px 14px;border-radius:20px;background:#0F3F2E;color:#6FBF4A;font-size:11px;font-weight:700;">🎟 Annual Gala</div>
+          </div>
+          <div class="p-8 flex flex-col justify-center">
+            <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mb-3 leading-snug">Mission Africa Annual Fundraising Gala 2025</h3>
+            <div class="flex flex-wrap gap-3 text-xs text-gray-500 mb-5">
+              <span class="flex items-center gap-1">📅 <strong>May 18, 2025</strong></span>
+              <span class="flex items-center gap-1">📍 <strong>Dar-es-Salaam, TZ</strong></span>
+              <span class="flex items-center gap-1">⏰ <strong>6:00 PM</strong></span>
+              <span class="flex items-center gap-1">🎟 <strong>600 Seats</strong></span>
+            </div>
+            <p class="text-gray-500 text-sm leading-relaxed mb-6">An unforgettable black-tie evening of impact stories, live music, and community. All proceeds fund water wells across rural Tanzania. Dinner and entertainment included.</p>
+            <div class="mb-6">
+              <p class="text-xs text-gray-400 font-semibold uppercase tracking-wider mb-3">Countdown to Event</p>
+              <div class="flex gap-3 flex-wrap">
+                <div class="cd-box"><div class="cd-num" id="cd-days">--</div><div class="text-xs text-gray-400">Days</div></div>
+                <div class="cd-box"><div class="cd-num" id="cd-hours">--</div><div class="text-xs text-gray-400">Hours</div></div>
+                <div class="cd-box"><div class="cd-num" id="cd-mins">--</div><div class="text-xs text-gray-400">Mins</div></div>
+                <div class="cd-box"><div class="cd-num" id="cd-secs">--</div><div class="text-xs text-gray-400">Secs</div></div>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <a href="event-detail.html" class="btn-dark px-6 py-3 rounded-md font-semibold text-sm inline-flex items-center gap-2">
+                Full Event Details
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 4l4 3-4 3" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </a>
+              <a href="donate.html" class="border-2 border-gray-200 px-6 py-3 rounded-md font-semibold text-sm text-gray-700 hover:border-gray-400 transition-all">Register Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Upcoming list -->
+  <section class="pb-16 px-5 md:px-8" style="background:#F2EFE8;">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-8">
+        <p class="reveal text-xs font-semibold tracking-widest uppercase mb-2" style="color:#2E7D4F;">Full Calendar</p>
+        <h2 class="reveal text-3xl font-bold text-gray-900">All Upcoming Events</h2>
+      </div>
+      <div class="space-y-4 stagger">
+
+        <div class="reveal event-row card-shadow">
+          <div class="cal-badge"><div class="text-white font-bold text-2xl" style="font-family:'Playfair Display',serif;">18</div><div class="text-xs mt-1" style="color:#F7F4ED;letter-spacing:.1em;">MAY</div><div class="text-xs" style="color:rgba(255,255,255,.35);">2025</div></div>
+          <div class="p-4 flex-1 flex items-center justify-between gap-4 min-w-0">
+            <div class="min-w-0">
+              <div class="font-bold text-gray-900 text-sm mb-1 truncate">Annual Fundraising Gala 2025</div>
+              <div class="text-xs text-gray-400">📍 Diamond Jubilee Hall, Dar-es-Salaam &nbsp;·&nbsp; ⏰ 6:00 PM &nbsp;·&nbsp; 🎟 Black Tie</div>
+            </div>
+            <div class="flex gap-2 flex-shrink-0">
+              <a href="event-detail.html" class="btn-dark text-xs px-3 py-2 rounded-md font-semibold">Details</a>
+              <a href="donate.html" class="border border-gray-200 text-xs px-3 py-2 rounded-md font-semibold text-gray-600 hover:bg-gray-50 transition-all">Register</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal event-row card-shadow">
+          <div class="cal-badge" style="background:#2E7D4F;"><div class="text-white font-bold text-2xl" style="font-family:'Playfair Display',serif;">08</div><div class="text-xs mt-1" style="color:#F7F4ED;letter-spacing:.1em;">JUN</div><div class="text-xs" style="color:rgba(255,255,255,.35);">2025</div></div>
+          <div class="p-4 flex-1 flex items-center justify-between gap-4 min-w-0">
+            <div class="min-w-0">
+              <div class="font-bold text-gray-900 text-sm mb-1 truncate">Water Well Inauguration — Kilamba Village</div>
+              <div class="text-xs text-gray-400">📍 Kilamba, Dar-es-Salaam &nbsp;·&nbsp; ⏰ 10:00 AM &nbsp;·&nbsp; 🌍 Open to All</div>
+            </div>
+            <div class="flex gap-2 flex-shrink-0">
+              <a href="event-detail.html" class="btn-dark text-xs px-3 py-2 rounded-md font-semibold">Details</a>
+              <a href="donate.html" class="border border-gray-200 text-xs px-3 py-2 rounded-md font-semibold text-gray-600 hover:bg-gray-50 transition-all">RSVP</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal event-row card-shadow">
+          <div class="cal-badge"><div class="text-white font-bold text-2xl" style="font-family:'Playfair Display',serif;">22</div><div class="text-xs mt-1" style="color:#F7F4ED;letter-spacing:.1em;">JUL</div><div class="text-xs" style="color:rgba(255,255,255,.35);">2025</div></div>
+          <div class="p-4 flex-1 flex items-center justify-between gap-4 min-w-0">
+            <div class="min-w-0">
+              <div class="font-bold text-gray-900 text-sm mb-1 truncate">Volunteer Orientation Day — Nairobi</div>
+              <div class="text-xs text-gray-400">📍 Nairobi, Kenya &nbsp;·&nbsp; ⏰ 9:00 AM – 4:00 PM &nbsp;·&nbsp; 🆓 Free Entry</div>
+            </div>
+            <div class="flex gap-2 flex-shrink-0">
+              <a href="event-detail.html" class="btn-dark text-xs px-3 py-2 rounded-md font-semibold">Details</a>
+              <a href="donate.html" class="border border-gray-200 text-xs px-3 py-2 rounded-md font-semibold text-gray-600 hover:bg-gray-50 transition-all">Join Us</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal event-row card-shadow">
+          <div class="cal-badge" style="background:#6FBF4A;"><div class="font-bold text-2xl" style="color:#0F3F2E;font-family:'Playfair Display',serif;">15</div><div class="text-xs mt-1" style="color:#0F3F2E;opacity:.7;letter-spacing:.1em;">AUG</div><div class="text-xs" style="color:#0F3F2E;opacity:.6;">2025</div></div>
+          <div class="p-4 flex-1 flex items-center justify-between gap-4 min-w-0">
+            <div class="min-w-0">
+              <div class="font-bold text-gray-900 text-sm mb-1 truncate">Children's Education Fun Day — Kampala</div>
+              <div class="text-xs text-gray-400">📍 Kampala, Uganda &nbsp;·&nbsp; ⏰ 8:00 AM – 4:00 PM &nbsp;·&nbsp; 👨‍👩‍👧 Family Event</div>
+            </div>
+            <div class="flex gap-2 flex-shrink-0">
+              <a href="event-detail.html" class="btn-dark text-xs px-3 py-2 rounded-md font-semibold">Details</a>
+              <a href="donate.html" class="border border-gray-200 text-xs px-3 py-2 rounded-md font-semibold text-gray-600 hover:bg-gray-50 transition-all">Register</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal event-row card-shadow">
+          <div class="cal-badge"><div class="text-white font-bold text-2xl" style="font-family:'Playfair Display',serif;">10</div><div class="text-xs mt-1" style="color:#F7F4ED;letter-spacing:.1em;">OCT</div><div class="text-xs" style="color:rgba(255,255,255,.35);">2025</div></div>
+          <div class="p-4 flex-1 flex items-center justify-between gap-4 min-w-0">
+            <div class="min-w-0">
+              <div class="font-bold text-gray-900 text-sm mb-1 truncate">Annual Health Screening Campaign</div>
+              <div class="text-xs text-gray-400">📍 Tanzania & Kenya &nbsp;·&nbsp; ⏰ All Day &nbsp;·&nbsp; 🩺 Free Health Checks</div>
+            </div>
+            <div class="flex gap-2 flex-shrink-0">
+              <a href="event-detail.html" class="btn-dark text-xs px-3 py-2 rounded-md font-semibold">Details</a>
+              <a href="donate.html" class="border border-gray-200 text-xs px-3 py-2 rounded-md font-semibold text-gray-600 hover:bg-gray-50 transition-all">Volunteer</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</div><!-- end pane-upcoming -->
+
+<!-- ===================== PAST EVENTS ===================== -->
+<div id="pane-past" style="display:none;">
+  <section class="py-10 pb-20 px-5 md:px-8" style="background:#F2EFE8;">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-10">
+        <p class="reveal text-xs font-semibold tracking-widest uppercase mb-2" style="color:#2E7D4F;">Our History</p>
+        <h2 class="reveal shimmer-text text-3xl md:text-4xl font-bold mb-3">Past Events</h2>
+        <p class="reveal text-gray-500 text-sm max-w-xl mx-auto leading-relaxed">A look back at the ceremonies, galas and campaigns that define Mission Africa's journey. Every event represents real change on the ground.</p>
+      </div>
+
+      <!-- Hero past event -->
+      <div class="reveal mb-10">
+        <div class="past-card card-shadow">
+          <div class="grid grid-cols-1 md:grid-cols-5">
+            <div class="md:col-span-3 relative" style="overflow:hidden;min-height:280px;">
+              <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80" alt="Gala 2024" class="w-full h-full object-cover" style="min-height:280px;">
+              <div class="past-stamp">✅ Completed · Dec 2024</div>
+              <div style="position:absolute;inset:0;background:linear-gradient(to right,transparent 70%,white 100%);"></div>
+            </div>
+            <div class="md:col-span-2 p-8 flex flex-col justify-center" style="background:white;">
+              <span class="inline-block text-xs font-bold px-3 py-1 rounded-full mb-4" style="background:#F7F4ED;color:#2E7D4F;">🎉 Record-Breaking Gala</span>
+              <h3 class="text-xl font-bold text-gray-900 mb-3">Annual Fundraising Gala 2024</h3>
+              <p class="text-gray-500 text-sm leading-relaxed mb-5">750 guests. $145,000 raised in a single evening. The funds went directly to Phase 2 water drilling, bringing clean water to 40,000 more people across coastal Tanzania.</p>
+              <div class="grid grid-cols-3 gap-3 mb-6">
+                <div class="text-center p-3 rounded-xl" style="background:#F2EFE8;"><div class="font-bold" style="font-family:'Playfair Display',serif;color:#0F3F2E;">750</div><div class="text-xs text-gray-400 mt-1">Guests</div></div>
+                <div class="text-center p-3 rounded-xl" style="background:#F2EFE8;"><div class="font-bold" style="font-family:'Playfair Display',serif;color:#0F3F2E;">$145K</div><div class="text-xs text-gray-400 mt-1">Raised</div></div>
+                <div class="text-center p-3 rounded-xl" style="background:#F2EFE8;"><div class="font-bold" style="font-family:'Playfair Display',serif;color:#0F3F2E;">40K</div><div class="text-xs text-gray-400 mt-1">Helped</div></div>
+              </div>
+              <a href="event-detail.html" class="btn-dark px-6 py-3 rounded-md font-semibold text-sm inline-flex items-center gap-2 w-fit">
+                View Full Recap
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 4l4 3-4 3" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Past events grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 stagger">
+
+        <div class="reveal past-card card-shadow">
+          <div class="relative" style="overflow:hidden;height:190px;">
+            <img src="https://images.unsplash.com/photo-1542810634-71277d95dcbb?w=500&q=80" alt="Well" class="w-full h-full object-cover">
+            <div class="past-stamp">✅ Sep 2024</div>
+            <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 55%,rgba(15,63,46,.65) 100%);"></div>
+            <div style="position:absolute;bottom:10px;left:12px;"><div class="text-white text-xs font-bold">Dar-es-Salaam, Tanzania</div></div>
+          </div>
+          <div class="p-5">
+            <h4 class="font-bold text-gray-900 text-sm mb-2 leading-snug">Phase 2 Water Well Inauguration</h4>
+            <p class="text-gray-500 text-xs leading-relaxed mb-4">Celebrated 30 new boreholes serving 75,000 people across coastal Tanzania with community leaders and partners.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold" style="color:#2E7D4F;">75,000 served</span>
+              <a href="event-detail.html" class="text-xs font-bold transition-colors hover:underline" style="color:#0F3F2E;">View Recap →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal past-card card-shadow">
+          <div class="relative" style="overflow:hidden;height:190px;">
+            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=500&q=80" alt="Education" class="w-full h-full object-cover">
+            <div class="past-stamp">✅ Jul 2024</div>
+            <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 55%,rgba(15,63,46,.65) 100%);"></div>
+            <div style="position:absolute;bottom:10px;left:12px;"><div class="text-white text-xs font-bold">Nairobi, Kenya</div></div>
+          </div>
+          <div class="p-5">
+            <h4 class="font-bold text-gray-900 text-sm mb-2 leading-snug">Back-to-School Sponsorship Drive</h4>
+            <p class="text-gray-500 text-xs leading-relaxed mb-4">Launched Kenya's education program with 800 students enrolled, supplies and uniforms distributed on site.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold" style="color:#2E7D4F;">800 students</span>
+              <a href="event-detail.html" class="text-xs font-bold transition-colors hover:underline" style="color:#0F3F2E;">View Recap →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal past-card card-shadow">
+          <div class="relative" style="overflow:hidden;height:190px;">
+            <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1400&q=80" alt="Farming" class="w-full h-full object-cover">
+            <div class="past-stamp">✅ May 2024</div>
+            <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 55%,rgba(15,63,46,.65) 100%);"></div>
+            <div style="position:absolute;bottom:10px;left:12px;"><div class="text-white text-xs font-bold">Gulu, Uganda</div></div>
+          </div>
+          <div class="p-5">
+            <h4 class="font-bold text-gray-900 text-sm mb-2 leading-snug">Farmer Training Graduation — Cohort 3</h4>
+            <p class="text-gray-500 text-xs leading-relaxed mb-4">200 smallholder farmers graduated from our climate-smart agriculture program — average yield doubled.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold" style="color:#2E7D4F;">200 farmers</span>
+              <a href="event-detail.html" class="text-xs font-bold transition-colors hover:underline" style="color:#0F3F2E;">View Recap →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal past-card card-shadow">
+          <div class="relative" style="overflow:hidden;height:190px;">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=500&q=80" alt="Women" class="w-full h-full object-cover">
+            <div class="past-stamp">✅ Mar 2024</div>
+            <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 55%,rgba(15,63,46,.65) 100%);"></div>
+            <div style="position:absolute;bottom:10px;left:12px;"><div class="text-white text-xs font-bold">Kisumu, Kenya</div></div>
+          </div>
+          <div class="p-5">
+            <h4 class="font-bold text-gray-900 text-sm mb-2 leading-snug">Women's Empowerment Expo</h4>
+            <p class="text-gray-500 text-xs leading-relaxed mb-4">A full-day expo celebrating 120 women entrepreneurs with micro-loan disbursements and business pitch competitions.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold" style="color:#2E7D4F;">300+ attendees</span>
+              <a href="event-detail.html" class="text-xs font-bold transition-colors hover:underline" style="color:#0F3F2E;">View Recap →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal past-card card-shadow">
+          <div class="relative" style="overflow:hidden;height:190px;">
+            <img src="https://images.unsplash.com/photo-1551190822-a9333d879b1f?w=500&q=80" alt="Health" class="w-full h-full object-cover">
+            <div class="past-stamp">✅ Jan 2024</div>
+            <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 55%,rgba(15,63,46,.65) 100%);"></div>
+            <div style="position:absolute;bottom:10px;left:12px;"><div class="text-white text-xs font-bold">Tanzania & Uganda</div></div>
+          </div>
+          <div class="p-5">
+            <h4 class="font-bold text-gray-900 text-sm mb-2 leading-snug">2024 Health Screening Campaign</h4>
+            <p class="text-gray-500 text-xs leading-relaxed mb-4">Free screenings for 4,200 patients across 12 community sites, with mobile clinics and specialist referrals.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold" style="color:#2E7D4F;">4,200 patients</span>
+              <a href="event-detail.html" class="text-xs font-bold transition-colors hover:underline" style="color:#0F3F2E;">View Recap →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal past-card card-shadow">
+          <div class="relative" style="overflow:hidden;height:190px;">
+            <img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=500&q=80" alt="Gala 2023" class="w-full h-full object-cover">
+            <div class="past-stamp">✅ Dec 2023</div>
+            <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 55%,rgba(15,63,46,.65) 100%);"></div>
+            <div style="position:absolute;bottom:10px;left:12px;"><div class="text-white text-xs font-bold">Dar-es-Salaam, Tanzania</div></div>
+          </div>
+          <div class="p-5">
+            <h4 class="font-bold text-gray-900 text-sm mb-2 leading-snug">Annual Gala 2023 — A Night for Africa</h4>
+            <p class="text-gray-500 text-xs leading-relaxed mb-4">600 guests, $112,000 raised — celebrating 15 years of impact with awards for our most dedicated volunteers.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold" style="color:#2E7D4F;">$112K raised</span>
+              <a href="event-detail.html" class="text-xs font-bold transition-colors hover:underline" style="color:#0F3F2E;">View Recap →</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</div><!-- end pane-past -->
+
+<!-- CTA -->
+<section class="py-10 md:py-12 px-5 text-center" style="position:relative;overflow:hidden;background-image:linear-gradient(135deg,rgba(15,63,46,.82) 0%,rgba(46,125,79,.55) 50%,rgba(111,191,74,.25) 100%),url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1400&q=80');background-size:cover;background-position:center;">
+  <div style="position:absolute;inset:0;background:rgba(8,26,20,.2);"></div>
+  <div class="max-w-2xl mx-auto relative z-10">
+    <h2 class="reveal text-3xl font-bold text-white mb-4">Host an Event With Us</h2>
+    <p class="reveal text-gray-300 text-sm mb-8 leading-relaxed">Partner with Mission Africa to organise a community fundraiser or awareness campaign near you.</p>
+    <div class="reveal flex flex-wrap justify-center gap-4">
+      <a href="donate.html" class="btn-dark px-8 py-3 rounded-md font-semibold text-sm">Get Involved</a>
+      <a href="about.html" class="border border-gray-400 px-8 py-3 rounded-md font-semibold text-sm text-gray-200 hover:bg-white hover:text-gray-900 transition-all">About Us</a>
+    </div>
+  </div>
+  <div style="position:absolute;bottom:-1px;left:0;width:100%;line-height:0;z-index:2;">
+    <svg viewBox="0 0 1440 70" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="display:block;width:100%;height:48px;">
+      <path d="M0,42 C240,20 480,64 720,40 C960,16 1200,52 1440,34 L1440,70 L0,70 Z" fill="#0E2A47"/>
+    </svg>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background-color:#0E2A47;" class="text-white">
+  <div style="height:3px;background:linear-gradient(to right,#6FBF4A,#2F557F,#6FBF4A);"></div>
+  <div class="max-w-6xl mx-auto px-6 md:px-12 py-10 md:py-14">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12">
+
+      <!-- LEFT -->
+      <div class="flex flex-col gap-5">
+        <div class="flex items-center gap-4">
+          <div class="flex-shrink-0 w-16 h-16 rounded-full flex items-center justify-center float-1 overflow-hidden" style="background-color:#1C3F66;border:2px solid #6FBF4A;">
+            <img src="assets/images/mission-africa.png" alt="Mission Africa logo" class="w-full h-full object-cover">
+          </div>
+          <div>
+            <div class="font-bold text-white text-sm leading-snug" style="font-family:'Playfair Display',serif;">Mission Africa<br>Charitable Foundation</div>
+            <div class="text-xs tracking-wider mt-1" style="color:#6FBF4A;">Est. 2008</div>
+          </div>
+        </div>
+        <p class="text-xs leading-relaxed max-w-xs" style="color:#B7C3D6;">Mission Africa Charitable Foundation is dedicated to empowering communities across Africa through sustainable programs, education, and community development.</p>
+        <div class="space-y-2">
+          <div class="flex items-start gap-2 text-xs" style="color:#B7C3D6;">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" class="mt-0.5 flex-shrink-0"><path d="M8 1C5.24 1 3 3.24 3 6c0 4.25 5 9 5 9s5-4.75 5-9c0-2.76-2.24-5-5-5zm0 6.75A1.75 1.75 0 1 1 8 4.25a1.75 1.75 0 0 1 0 3.5z" fill="#2F557F"/></svg>
+            Dar-es-Salaam, Tanzania
+          </div>
+          <div class="flex items-center gap-2 text-xs" style="color:#B7C3D6;">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" class="flex-shrink-0"><rect x="1" y="3" width="14" height="10" rx="1.5" stroke="#2F557F" stroke-width="1.2"/><path d="M1 4l7 5 7-5" stroke="#2F557F" stroke-width="1.2" stroke-linecap="round"/></svg>
+            <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="b8d1d6ded7f8d5d1cbcbd1d7d6d9decad1dbd996d7cadf">[email&#160;protected]</a>
+          </div>
+          <div class="flex items-center gap-2 text-xs" style="color:#B7C3D6;">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" class="flex-shrink-0"><path d="M3 2h2.5l1 3.5-1.5 1a9 9 0 0 0 4 4l1-1.5L13.5 10v2.5A1 1 0 0 1 12.5 13C6 13 2 7.5 2 3a1 1 0 0 1 1-1z" stroke="#2F557F" stroke-width="1.2" fill="none"/></svg>
+            +255 000 000 000
+          </div>
+        </div>
+      </div>
+
+      <!-- MIDDLE -->
+      <div>
+        <h4 class="font-bold text-sm mb-3 tracking-widest uppercase" style="font-family:'Playfair Display',serif;color:#6FBF4A;">Quick Links</h4>
+        <div class="mb-5 w-10 h-0.5" style="background:linear-gradient(to right,#6FBF4A,#2F557F);"></div>
+        <ul class="space-y-3">
+          <li><a href="index.html" style="color:#B7C3D6;" class="text-xs flex items-center gap-2 hover:text-white transition-colors"><span style="color:#6FBF4A;font-size:16px;line-height:1;">›</span> Home</a></li>
+          <li><a href="about.html" style="color:#B7C3D6;" class="text-xs flex items-center gap-2 hover:text-white transition-colors"><span style="color:#6FBF4A;font-size:16px;line-height:1;">›</span> About Us</a></li>
+          <li><a href="programs.html" style="color:#B7C3D6;" class="text-xs flex items-center gap-2 hover:text-white transition-colors"><span style="color:#6FBF4A;font-size:16px;line-height:1;">›</span> Our Programs</a></li>
+          <li><a href="events.html" style="color:#B7C3D6;" class="text-xs flex items-center gap-2 hover:text-white transition-colors"><span style="color:#6FBF4A;font-size:16px;line-height:1;">›</span> Events</a></li>
+          <li><a href="news.html" style="color:#B7C3D6;" class="text-xs flex items-center gap-2 hover:text-white transition-colors"><span style="color:#6FBF4A;font-size:16px;line-height:1;">›</span> Blog</a></li>
+          <li><a href="volunteer.html" style="color:#B7C3D6;" class="text-xs flex items-center gap-2 hover:text-white transition-colors"><span style="color:#6FBF4A;font-size:16px;line-height:1;">›</span> Volunteer</a></li>
+          <li><a href="donate.html" style="color:#B7C3D6;" class="text-xs flex items-center gap-2 hover:text-white transition-colors"><span style="color:#6FBF4A;font-size:16px;line-height:1;">›</span> Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- RIGHT -->
+      <div>
+        <h4 class="font-bold text-sm mb-3 tracking-widest uppercase" style="font-family:'Playfair Display',serif;color:#6FBF4A;">Get Involved</h4>
+        <div class="mb-5 w-10 h-0.5" style="background:linear-gradient(to right,#6FBF4A,#2F557F);"></div>
+        <ul class="space-y-3 mb-8">
+          <li><a href="donate.html" style="color:#B7C3D6;" class="text-xs flex items-center gap-2 hover:text-white transition-colors"><span style="color:#6FBF4A;font-size:16px;line-height:1;">›</span> Donate Now</a></li>
+          <li><a href="volunteer.html" style="color:#B7C3D6;" class="text-xs flex items-center gap-2 hover:text-white transition-colors"><span style="color:#6FBF4A;font-size:16px;line-height:1;">›</span> Volunteer With Us</a></li>
+          <li><a href="programs.html" style="color:#B7C3D6;" class="text-xs flex items-center gap-2 hover:text-white transition-colors"><span style="color:#6FBF4A;font-size:16px;line-height:1;">›</span> Partner Programs</a></li>
+          <li><a href="donate.html" style="color:#B7C3D6;" class="text-xs flex items-center gap-2 hover:text-white transition-colors"><span style="color:#6FBF4A;font-size:16px;line-height:1;">›</span> Sponsorship</a></li>
+        </ul>
+        <p class="text-xs font-semibold tracking-widest uppercase mb-3" style="color:#6FBF4A;">Follow Us</p>
+        <div class="flex items-center gap-2">
+          <a href="#" title="Facebook" class="w-8 h-8 rounded-full flex items-center justify-center transition-all hover:scale-110" style="background:#1C3F66;border:1px solid #1C3F66;color:#B7C3D6;" onmouseover="this.style.borderColor='#6FBF4A';this.style.color='#6FBF4A';" onmouseout="this.style.borderColor='#1C3F66';this.style.color='#B7C3D6';"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" title="X" class="w-8 h-8 rounded-full flex items-center justify-center transition-all hover:scale-110" style="background:#1C3F66;border:1px solid #1C3F66;color:#B7C3D6;" onmouseover="this.style.borderColor='#6FBF4A';this.style.color='#6FBF4A';" onmouseout="this.style.borderColor='#1C3F66';this.style.color='#B7C3D6';"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          <a href="#" title="Instagram" class="w-8 h-8 rounded-full flex items-center justify-center transition-all hover:scale-110" style="background:#1C3F66;border:1px solid #1C3F66;color:#B7C3D6;" onmouseover="this.style.borderColor='#6FBF4A';this.style.color='#6FBF4A';" onmouseout="this.style.borderColor='#1C3F66';this.style.color='#B7C3D6';"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="#" title="LinkedIn" class="w-8 h-8 rounded-full flex items-center justify-center transition-all hover:scale-110" style="background:#1C3F66;border:1px solid #1C3F66;color:#B7C3D6;" onmouseover="this.style.borderColor='#6FBF4A';this.style.color='#6FBF4A';" onmouseout="this.style.borderColor='#1C3F66';this.style.color='#B7C3D6';"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="#" title="YouTube" class="w-8 h-8 rounded-full flex items-center justify-center transition-all hover:scale-110" style="background:#1C3F66;border:1px solid #1C3F66;color:#B7C3D6;" onmouseover="this.style.borderColor='#6FBF4A';this.style.color='#6FBF4A';" onmouseout="this.style.borderColor='#1C3F66';this.style.color='#B7C3D6';"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.96-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#0E2A47"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3" style="border-top:1px solid #1C3F66;">
+      <p class="text-xs text-center sm:text-left" style="color:#B7C3D6;">&copy; 2024 Mission Africa Charitable Foundation. All rights reserved.</p>
+      <div class="flex items-center gap-4 text-xs" style="color:#B7C3D6;">
+        <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+        <span style="color:#1C3F66;">·</span>
+        <a href="#" class="hover:text-white transition-colors">Terms of Use</a>
+        <span style="color:#1C3F66;">·</span>
+        <a href="#" class="hover:text-white transition-colors">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const progress=document.getElementById('scroll-progress');
+const btt=document.getElementById('back-to-top');
+window.addEventListener('scroll',()=>{
+  const pct=(window.scrollY/(document.body.scrollHeight-window.innerHeight))*100;
+  progress.style.width=pct+'%';
+  btt.classList.toggle('show',window.scrollY>400);
+},{passive:true});
+
+const revealObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revealObs.unobserve(e.target);}});},{threshold:.1,rootMargin:'0px 0px -30px 0px'});
+function observeAll(){document.querySelectorAll('.reveal:not(.visible)').forEach(el=>revealObs.observe(el));}
+observeAll();
+document.querySelectorAll('.stagger').forEach(c=>{c.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i*.1)+'s';});});
+
+const hamburger=document.querySelector('.hamburger');
+const mobileMenu=document.getElementById('mobile-menu');
+const nav=document.querySelector('nav');
+
+function setMobileMenuState(isOpen){
+  if(!hamburger||!mobileMenu)return;
+  const navHeight=nav?nav.offsetHeight:72;
+  mobileMenu.style.top=navHeight+'px';
+  mobileMenu.style.maxHeight='calc(100vh - '+navHeight+'px)';
+  mobileMenu.classList.toggle('open',isOpen);
+  document.body.classList.toggle('menu-open',isOpen);
+
+  const spans=hamburger.querySelectorAll('span');
+  if(isOpen){
+    spans[0].style.transform='translateY(7px) rotate(45deg)';
+    spans[1].style.opacity='0';
+    spans[2].style.transform='translateY(-7px) rotate(-45deg)';
+  }else{
+    spans[0].style.transform='';
+    spans[1].style.opacity='1';
+    spans[2].style.transform='';
+  }
+}
+
+if(hamburger&&mobileMenu){
+  hamburger.addEventListener('click',()=>{
+    setMobileMenuState(!mobileMenu.classList.contains('open'));
+  });
+
+  mobileMenu.querySelectorAll('a').forEach(link=>{
+    link.addEventListener('click',()=>setMobileMenuState(false));
+  });
+
+  document.addEventListener('click',(e)=>{
+    if(!mobileMenu.contains(e.target)&&!hamburger.contains(e.target)){
+      setMobileMenuState(false);
+    }
+  });
+
+  window.addEventListener('resize',()=>{
+    if(window.innerWidth>768)setMobileMenuState(false);
+  });
+}
+
+// Tab switching
+function switchTab(tab){
+  document.getElementById('pane-upcoming').style.display=tab==='upcoming'?'':'none';
+  document.getElementById('pane-past').style.display=tab==='past'?'':'none';
+  document.getElementById('btn-upcoming').classList.toggle('active',tab==='upcoming');
+  document.getElementById('btn-past').classList.toggle('active',tab==='past');
+  // small delay so layout is done, then observe newly visible reveals
+  setTimeout(observeAll,80);
+}
+
+// Countdown
+function tick(){
+  const target=new Date('2025-05-18T18:00:00');
+  const diff=target-new Date();
+  const pad=n=>String(Math.max(0,n)).padStart(2,'0');
+  const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
+  if(diff<=0){set('cd-days','00');set('cd-hours','00');set('cd-mins','00');set('cd-secs','00');return;}
+  set('cd-days',pad(Math.floor(diff/86400000)));
+  set('cd-hours',pad(Math.floor((diff%86400000)/3600000)));
+  set('cd-mins',pad(Math.floor((diff%3600000)/60000)));
+  set('cd-secs',pad(Math.floor((diff%60000)/1000)));
+}
+tick();setInterval(tick,1000);
+</script>
+</body>
+</html>

@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donate — Mission Africa Charitable Foundation</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--green:#0F3F2E;--mid:#2E7D4F;--sand:#6FBF4A;--cream:#F2EFE8;}
+  
+  body.menu-open{overflow:hidden;}
+  h1,h2,h3,h4{font-family:'Playfair Display',serif;}
+  .btn-dark{background:var(--green);color:#fff;position:relative;overflow:hidden;transition:all .25s ease;display:inline-flex;align-items:center;justify-content:center;}
+  .btn-dark::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.12);transform:scaleX(0);transform-origin:left;transition:transform .3s;}
+  .btn-dark:hover::after{transform:scaleX(1);}
+  .btn-dark:hover{background:#1E5B3C;transform:translateY(-2px);box-shadow:0 8px 24px rgba(15,63,46,.35);}
+  .logo-circle{width:56px;height:56px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;transition:transform .5s;}
+  .logo-circle img{width:100%;height:100%;object-fit:cover;}
+  .logo-circle:hover{transform:rotate(360deg) scale(1.1);}
+  .brand-lockup{display:flex;flex-direction:column;line-height:1.04;}
+  .brand-title{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(.92rem,1.3vw,1.08rem);letter-spacing:.02em;color:#0F3F2E;}
+  .brand-subtitle{font-family:'Lato',sans-serif;font-weight:700;font-size:clamp(.52rem,.9vw,.66rem);letter-spacing:.22em;text-transform:uppercase;color:#4b5563;}
+  @media(max-width:480px){.brand-subtitle{letter-spacing:.16em;}}
+  .hamburger span{display:block;width:24px;height:2px;background:#0F3F2E;border-radius:2px;transition:all .3s;}
+  
+  .card-shadow{box-shadow:0 2px 12px rgba(0,0,0,.08);}
+
+  /* Keyframes */
+  @keyframes navSlide{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}
+  @keyframes heroLine1{from{opacity:0;transform:translateX(-70px)}to{opacity:1;transform:none}}
+  @keyframes heroLine2{from{opacity:0;transform:translateX(-70px)}to{opacity:1;transform:none}}
+  @keyframes heroPara{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  @keyframes heroZoomOut{from{background-size:125%;background-position:center 18%}to{background-size:100%;background-position:center}}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(0deg)}33%{transform:translateY(-14px) rotate(1.5deg)}66%{transform:translateY(-7px) rotate(-1deg)}}
+  @keyframes floatSlow{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+  @keyframes pulseGlow{0%,100%{box-shadow:0 0 0 0 rgba(46,125,79,.5)}50%{box-shadow:0 0 0 14px rgba(46,125,79,0)}}
+  @keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+  @keyframes heartBeat{0%,100%{transform:scale(1)}14%{transform:scale(1.15)}28%{transform:scale(1)}42%{transform:scale(1.1)}70%{transform:scale(1)}}
+  @keyframes slideTrack{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @keyframes checkPop{0%{transform:scale(0) rotate(-20deg)}60%{transform:scale(1.2) rotate(5deg)}100%{transform:scale(1) rotate(0)}}
+  @keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+
+  /* Scroll reveal */
+  .reveal{opacity:0;transform:translateY(44px);transition:opacity .72s cubic-bezier(.22,1,.36,1),transform .72s cubic-bezier(.22,1,.36,1);}
+  .reveal.reveal-left{transform:translateX(-56px);}
+  .reveal.reveal-right{transform:translateX(56px);}
+  .reveal.reveal-scale{transform:scale(.88);}
+  .reveal.visible{opacity:1!important;transform:none!important;}
+  .stagger>.reveal:nth-child(1){transition-delay:.04s}
+  .stagger>.reveal:nth-child(2){transition-delay:.15s}
+  .stagger>.reveal:nth-child(3){transition-delay:.26s}
+  .stagger>.reveal:nth-child(4){transition-delay:.37s}
+
+  /* Hero */
+  .page-hero{position:relative;min-height:460px;display:flex;align-items:center;background-size:115%;background-position:center;overflow:hidden;animation:heroZoomOut 3.5s ease-out forwards;}
+  .page-hero::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(15,63,46,.92) 0%,rgba(46,125,79,.65) 100%);}
+  .hero-line1{animation:heroLine1 1s cubic-bezier(.22,1,.36,1) .25s both;}
+  .hero-line2{animation:heroLine2 1s cubic-bezier(.22,1,.36,1) .5s both;}
+  .hero-para{animation:heroPara .9s ease .8s both;}
+  nav{animation:navSlide .65s cubic-bezier(.22,1,.36,1) both;}
+  .float-1{animation:float 6.5s ease-in-out infinite;}
+  .float-2{animation:floatSlow 9s ease-in-out 1.5s infinite;}
+  .float-3{animation:float 8s ease-in-out 3s infinite;}
+  .shimmer-text{background:linear-gradient(90deg,#0F3F2E 25%,#2E7D4F 50%,#0F3F2E 75%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 4.5s linear infinite;}
+
+  /* Donation amount buttons */
+  .amt-btn{border:2px solid #D6DEE8;border-radius:12px;padding:14px 10px;text-align:center;cursor:pointer;transition:all .25s;background:white;font-weight:700;font-size:18px;color:#374151;font-family:'Playfair Display',serif;}
+  .amt-btn:hover{border-color:#2E7D4F;color:#2E7D4F;transform:translateY(-3px);box-shadow:0 8px 24px rgba(46,125,79,.18);}
+  .amt-btn.active{border-color:#0F3F2E;background:#0F3F2E;color:white;transform:translateY(-3px);box-shadow:0 8px 24px rgba(15,63,46,.3);}
+  .amt-btn .amt-desc{font-size:10px;font-weight:400;margin-top:4px;opacity:.7;font-family:'Lato',sans-serif;}
+
+  /* Frequency tabs */
+  .freq-tab{padding:8px 22px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;transition:all .25s;color:#6b7280;}
+  .freq-tab.active{background:#0F3F2E;color:white;}
+  .freq-tab:hover:not(.active){background:#f3f4f6;}
+
+  /* Form inputs */
+  .form-input{border:2px solid #D6DEE8;border-radius:10px;padding:11px 14px;font-size:13px;width:100%;outline:none;transition:border-color .2s,box-shadow .2s;background:white;font-family:'Lato',sans-serif;}
+  .form-input:focus{border-color:#2E7D4F;box-shadow:0 0 0 3px rgba(46,125,79,.15);}
+  .form-label{font-size:12px;font-weight:700;color:#374151;margin-bottom:6px;display:block;text-transform:uppercase;letter-spacing:.05em;}
+
+  /* Payment method */
+  .pay-method{border:2px solid #D6DEE8;border-radius:12px;padding:12px 16px;cursor:pointer;transition:all .25s;display:flex;align-items:center;gap:10px;background:white;}
+  .pay-method.active{border-color:#0F3F2E;background:#f0f7f2;}
+  .pay-method:hover{border-color:#2E7D4F;}
+
+  /* Impact meter */
+  .impact-bar{height:8px;border-radius:4px;background:#D6DEE8;overflow:hidden;}
+  .impact-fill{height:100%;border-radius:4px;background:linear-gradient(to right,#0F3F2E,#2E7D4F);transition:width .8s cubic-bezier(.22,1,.36,1);}
+
+  /* Trust badges */
+  .trust-badge{display:flex;align-items:center;gap:8px;background:white;border-radius:10px;padding:10px 14px;card-shadow:0 2px 8px rgba(0,0,0,.06);}
+
+  /* Success modal */
+  #success-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1000;align-items:center;justify-content:center;backdrop-filter:blur(4px);}
+  #success-modal.show{display:flex;}
+  .success-card{background:white;border-radius:24px;padding:48px 36px;max-width:420px;width:90%;text-align:center;}
+  .check-circle{width:80px;height:80px;border-radius:50%;background:#F7F4ED;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;animation:checkPop .5s cubic-bezier(.22,1,.36,1) both;}
+
+  /* Partners strip */
+  .partners-overflow{overflow:hidden;mask-image:linear-gradient(to right,transparent,black 8%,black 92%,transparent);}
+  .partners-track{display:flex;width:max-content;animation:slideTrack 22s linear infinite;}
+  .partners-track:hover{animation-play-state:paused;}
+  .partner-pill{flex-shrink:0;padding:8px 20px;margin:0 8px;background:white;border-radius:30px;font-size:11px;font-weight:700;color:#6b7280;box-shadow:0 2px 8px rgba(0,0,0,.06);}
+
+  /* Custom amount input */
+  .custom-amt-wrapper{position:relative;}
+  .custom-amt-wrapper .currency{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-weight:700;color:#6b7280;font-size:16px;}
+  .custom-amt-input{padding-left:32px!important;}
+
+  /* Progress bar global */
+  #scroll-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(to right,#0F3F2E,#2E7D4F,#6FBF4A);z-index:9999;width:0%;}
+  #back-to-top{position:fixed;bottom:28px;right:28px;width:46px;height:46px;border-radius:50%;background:#0F3F2E;color:white;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transform:translateY(20px);transition:opacity .35s,transform .35s;z-index:999;box-shadow:0 4px 18px rgba(15,63,46,.4);}
+  #back-to-top.show{opacity:1;transform:none;}
+  #back-to-top:hover{background:#2E7D4F;animation:pulseGlow 1.5s ease infinite;}
+  .desktop-nav a:not(.btn-dark){position:relative;}
+  .desktop-nav a:not(.btn-dark)::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;background:#2E7D4F;transition:width .3s;}
+  .desktop-nav a:not(.btn-dark):hover::after{width:100%;}
+  .wave-divider{position:absolute;bottom:-1px;left:0;width:100%;line-height:0;}
+
+  /* Heart pulse on hero */
+  .heart-pulse{animation:heartBeat 1.8s ease-in-out infinite;}
+
+  /* Donate button special */
+  .donate-submit{background:linear-gradient(135deg,#0F3F2E,#2E7D4F);color:white;border:none;border-radius:14px;padding:18px;width:100%;font-size:16px;font-weight:700;cursor:pointer;font-family:'Playfair Display',serif;transition:all .3s;position:relative;overflow:hidden;}
+  .donate-submit::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,#2E7D4F,#0F3F2E);opacity:0;transition:opacity .3s;}
+  .donate-submit:hover::before{opacity:1;}
+  .donate-submit:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(15,63,46,.4);}
+  #mobile-menu{display:none;position:fixed;top:72px;left:0;right:0;max-height:calc(100vh - 72px);overflow-y:auto;z-index:60;}
+  #mobile-menu.open{display:flex;flex-direction:column;}
+  .hamburger{display:none;cursor:pointer;flex-direction:column;gap:5px;}
+  .hamburger span{display:block;width:24px;height:2px;background:#0F3F2E;border-radius:2px;transition:all .3s;}
+  @media(max-width:768px){.hamburger{display:flex;}.desktop-nav{display:none !important;}}
+  .donate-submit span{position:relative;z-index:1;}</style>
+</head>
+<body>
+
+<div id="scroll-progress"></div>
+<div id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div id="success-modal">
+  <div class="success-card">
+    <div class="check-circle">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2E7D4F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h3 class="text-2xl font-bold text-gray-900 mb-3">Thank You!</h3>
+    <p class="text-gray-500 text-sm leading-relaxed mb-6">Your generous donation has been received. You are now part of the Mission Africa family — together, we are changing lives across Africa. 🌍</p>
+    <div class="text-3xl mb-6 heart-pulse">❤️</div>
+    <button onclick="document.getElementById('success-modal').classList.remove('show')" class="btn-dark px-8 py-3 rounded-xl font-semibold text-sm w-full justify-center">Continue</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="bg-white shadow-sm px-5 md:px-8 py-3 flex items-center justify-between sticky top-0 z-50">
+  <a href="index.html" class="flex items-center gap-3">
+    <div class="logo-circle"><img src="assets/images/mission-africa.png" alt="Mission Africa logo"></div>
+    <div class="brand-lockup"><div class="brand-title">Mission Africa</div><div class="brand-subtitle">Charitable Foundation</div></div>
+  </a>
+  <div class="desktop-nav flex items-center gap-6 lg:gap-8">
+    <a href="index.html" style="font-size:14px;" class="text-gray-600 hover:text-gray-900">Home</a>
+    <a href="about.html" style="font-size:14px;" class="text-gray-600 hover:text-gray-900">About Us</a>
+    <a href="programs.html" style="font-size:14px;" class="text-gray-600 hover:text-gray-900">Programs</a>
+    <a href="events.html" style="font-size:14px;" class="text-gray-600 hover:text-gray-900">Events</a>
+    <a href="news.html" style="font-size:14px;" class="text-gray-600 hover:text-gray-900">Blog</a>
+    <a href="volunteer.html" style="font-size:14px;" class="text-gray-600 hover:text-gray-900">Volunteer</a>
+    <a href="donate.html" class="btn-dark px-5 py-2 rounded-md text-sm font-semibold" style="background:#2E7D4F;">Donate ❤</a>
+  </div>
+  <button class="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div id="mobile-menu" class="bg-white border-t border-gray-100 flex-col px-6 py-4 gap-4 z-40 shadow-md">
+  <a href="index.html" class="text-gray-600 text-sm">Home</a>
+  <a href="about.html" class="text-gray-600 text-sm">About Us</a>
+  <a href="programs.html" class="text-gray-600 text-sm">Programs</a>
+  <a href="events.html" class="text-gray-600 text-sm">Events</a>
+  <a href="news.html" class="text-gray-600 text-sm">Blog</a>
+  <a href="volunteer.html" class="text-gray-600 text-sm">Volunteer</a>
+  <a href="donate.html" class="btn-dark px-5 py-2 rounded-md text-sm font-semibold text-center">Donate ❤</a>
+</div>
+
+<!-- HERO -->
+<section class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?w=1400&q=80');">
+  <!-- Floating decorations -->
+  <div class="absolute top-12 right-16 opacity-10 float-2 hidden md:block">
+    <svg viewBox="0 0 200 200" width="160" height="160" fill="none">
+      <circle cx="100" cy="100" r="90" stroke="white" stroke-width="2" stroke-dasharray="12 8"/>
+      <circle cx="100" cy="100" r="55" stroke="white" stroke-width="1.5"/>
+    </svg>
+  </div>
+  <div class="absolute bottom-24 right-24 opacity-20 float-3 hidden md:block text-5xl">💚</div>
+
+  <div class="relative z-10 px-6 sm:px-12 md:px-20 py-20 w-full max-w-5xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+      <div>
+        <div class="hero-line1 mb-4">
+          <span class="text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full" style="background:rgba(111,191,74,.2);color:#6FBF4A;border:1px solid rgba(111,191,74,.4);">Make an Impact</span>
+        </div>
+        <h1 class="hero-line2 text-4xl md:text-5xl font-bold text-white leading-tight mb-5">Give the Gift of <span style="color:#6FBF4A;">Hope</span> 💛</h1>
+        <p class="hero-para text-gray-200 text-sm leading-relaxed mb-6 max-w-md">Every donation — no matter how small — directly funds clean water, education, and healthcare for communities across Africa.</p>
+        <div class="hero-para flex flex-wrap gap-4 text-white text-xs">
+          <div class="flex items-center gap-2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6FBF4A" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>100% Secure</div>
+          <div class="flex items-center gap-2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6FBF4A" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Tax Deductible</div>
+          <div class="flex items-center gap-2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6FBF4A" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>Instant Receipt</div>
+        </div>
+        <div class="hero-para mt-8 flex items-center gap-2 text-xs text-gray-300">
+          <a href="index.html" class="hover:text-white transition-colors">Home</a>
+          <span>›</span>
+          <span style="color:#6FBF4A;">Donate</span>
+        </div>
+      </div>
+      <!-- Quick impact numbers on hero -->
+      <div class="hero-para hidden md:grid grid-cols-2 gap-4">
+        <div class="rounded-2xl p-5 text-center" style="background:rgba(255,255,255,.1);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);">
+          <div class="text-3xl font-bold text-white mb-1" style="font-family:'Playfair Display',serif;">$25</div>
+          <div class="text-xs text-gray-200">Provides clean water for a family for 1 month</div>
+        </div>
+        <div class="rounded-2xl p-5 text-center" style="background:rgba(255,255,255,.1);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);">
+          <div class="text-3xl font-bold text-white mb-1" style="font-family:'Playfair Display',serif;">$50</div>
+          <div class="text-xs text-gray-200">Sponsors a child's education for one term</div>
+        </div>
+        <div class="rounded-2xl p-5 text-center" style="background:rgba(255,255,255,.1);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);">
+          <div class="text-3xl font-bold text-white mb-1" style="font-family:'Playfair Display',serif;">$100</div>
+          <div class="text-xs text-gray-200">Gives a child health insurance for a full year</div>
+        </div>
+        <div class="rounded-2xl p-5 text-center" style="background:rgba(111,191,74,.2);backdrop-filter:blur(8px);border:1px solid rgba(111,191,74,.3);">
+          <div class="text-3xl font-bold mb-1" style="font-family:'Playfair Display',serif;color:#6FBF4A;">$500</div>
+          <div class="text-xs text-gray-200">Funds a community water well project</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SVG Wave Divider — organic multi-layer -->
+  <div class="wave-divider">
+    <svg viewBox="0 0 1440 100" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="display:block;width:100%;height:100px;">
+      <path d="M0,30 C200,90 400,10 600,55 C800,100 1000,15 1200,60 C1320,82 1400,40 1440,50 L1440,100 L0,100 Z" fill="rgba(242,239,232,0.4)"/>
+      <path d="M0,55 C240,10 480,80 720,45 C960,10 1200,80 1440,55 L1440,100 L0,100 Z" fill="#F2EFE8"/>
+    </svg>
+  </div>
+</section>
+
+<!-- DONATION FORM SECTION -->
+<section class="py-16 px-5 md:px-8" style="background:#F2EFE8;">
+  <div class="max-w-5xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+
+      <!-- FORM — left 2/3 -->
+      <div class="lg:col-span-2">
+        <div class="reveal bg-white rounded-2xl p-7 md:p-10 card-shadow">
+
+          <!-- Step 1: Frequency -->
+          <div class="mb-8">
+            <h3 class="font-bold text-gray-900 text-lg mb-4">Donation Frequency</h3>
+            <div class="flex gap-2 p-1 rounded-xl" style="background:#F2EFE8;width:fit-content;">
+              <div class="freq-tab active" id="freq-once" onclick="setFreq('once')">Give Once</div>
+              <div class="freq-tab" id="freq-monthly" onclick="setFreq('monthly')">Monthly</div>
+              <div class="freq-tab" id="freq-annual" onclick="setFreq('annual')">Annually</div>
+            </div>
+            <p class="text-xs text-gray-400 mt-3" id="freq-note">One-time gift — every dollar goes directly to the field.</p>
+          </div>
+
+          <!-- Step 2: Amount -->
+          <div class="mb-8">
+            <h3 class="font-bold text-gray-900 text-lg mb-4">Choose Your Amount</h3>
+            <div class="grid grid-cols-3 gap-3 mb-4" id="amt-grid">
+              <div class="amt-btn" data-amount="25" onclick="selectAmt(this)">
+                $25
+                <div class="amt-desc">Clean water (1 mo)</div>
+              </div>
+              <div class="amt-btn active" data-amount="50" onclick="selectAmt(this)">
+                $50
+                <div class="amt-desc">School term sponsor</div>
+              </div>
+              <div class="amt-btn" data-amount="100" onclick="selectAmt(this)">
+                $100
+                <div class="amt-desc">Health insurance (yr)</div>
+              </div>
+              <div class="amt-btn" data-amount="250" onclick="selectAmt(this)">
+                $250
+                <div class="amt-desc">Family food pack</div>
+              </div>
+              <div class="amt-btn" data-amount="500" onclick="selectAmt(this)">
+                $500
+                <div class="amt-desc">Water well fund</div>
+              </div>
+              <div class="amt-btn" data-amount="1000" onclick="selectAmt(this)">
+                $1,000
+                <div class="amt-desc">Village transform</div>
+              </div>
+            </div>
+            <!-- Custom -->
+            <div class="custom-amt-wrapper">
+              <span class="currency">$</span>
+              <input id="custom-amt" type="number" class="form-input custom-amt-input" placeholder="Enter custom amount" min="1" oninput="onCustomAmt(this)">
+            </div>
+          </div>
+
+          <!-- Step 3: Program (optional) -->
+          <div class="mb-8">
+            <h3 class="font-bold text-gray-900 text-lg mb-4">Direct to a Program <span class="text-xs text-gray-400 font-normal">(optional)</span></h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="pay-method active" id="prog-any">
+                <input type="radio" name="program" value="any" checked class="accent-green-800">
+                <div>
+                  <div class="font-semibold text-sm text-gray-800">Where Most Needed</div>
+                  <div class="text-xs text-gray-400">Max impact allocation</div>
+                </div>
+              </label>
+              <label class="pay-method" id="prog-water">
+                <input type="radio" name="program" value="water" class="accent-green-800">
+                <div><div class="font-semibold text-sm text-gray-800">💧 Safe Water Initiative</div><div class="text-xs text-gray-400">Tanzania</div></div>
+              </label>
+              <label class="pay-method" id="prog-edu">
+                <input type="radio" name="program" value="education" class="accent-green-800">
+                <div><div class="font-semibold text-sm text-gray-800">📚 Children's Education</div><div class="text-xs text-gray-400">Kenya</div></div>
+              </label>
+              <label class="pay-method" id="prog-health">
+                <input type="radio" name="program" value="health" class="accent-green-800">
+                <div><div class="font-semibold text-sm text-gray-800">🏥 Community Health</div><div class="text-xs text-gray-400">Tanzania</div></div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Step 4: Your Info -->
+          <div class="mb-8">
+            <h3 class="font-bold text-gray-900 text-lg mb-4">Your Information</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="form-label">First Name</label>
+                <input type="text" class="form-input" placeholder="Jane">
+              </div>
+              <div>
+                <label class="form-label">Last Name</label>
+                <input type="text" class="form-input" placeholder="Doe">
+              </div>
+              <div class="sm:col-span-2">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-input" placeholder="jane@example.com">
+              </div>
+              <div class="sm:col-span-2">
+                <label class="form-label">Phone <span class="text-gray-400 font-normal normal-case">(optional)</span></label>
+                <input type="tel" class="form-input" placeholder="+1 (555) 000-0000">
+              </div>
+            </div>
+            <label class="flex items-start gap-3 mt-4 cursor-pointer">
+              <input type="checkbox" class="mt-0.5 accent-green-800 flex-shrink-0">
+              <span class="text-xs text-gray-500 leading-relaxed">Send me inspiring updates about the impact of my donation and Mission Africa news. Unsubscribe anytime.</span>
+            </label>
+          </div>
+
+          <!-- Step 5: Payment -->
+          <div class="mb-8">
+            <h3 class="font-bold text-gray-900 text-lg mb-4">Payment Method</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+              <div class="pay-method active" onclick="selectPay(this)">
+                <svg width="22" height="16" viewBox="0 0 40 26" fill="none"><rect width="40" height="26" rx="4" fill="#0F3F2E"/><circle cx="15" cy="13" r="7" fill="#6FBF4A" opacity=".8"/><circle cx="25" cy="13" r="7" fill="#2E7D4F" opacity=".8"/></svg>
+                <span class="text-sm font-semibold text-gray-800">Card</span>
+              </div>
+              <div class="pay-method" onclick="selectPay(this)">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z" fill="#2E7D4F"/></svg>
+                <span class="text-sm font-semibold text-gray-800">PayPal</span>
+              </div>
+              <div class="pay-method" onclick="selectPay(this)">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M17 1H7C5.9 1 5 1.9 5 3v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-2-2-2zm-5 19c-.83 0-1.5-.67-1.5-1.5S11.17 17 12 17s1.5.67 1.5 1.5S12.83 20 12 20z" fill="#2E7D4F"/></svg>
+                <span class="text-sm font-semibold text-gray-800">M-Pesa</span>
+              </div>
+            </div>
+            <!-- Card fields -->
+            <div id="card-fields" class="space-y-4">
+              <div>
+                <label class="form-label">Card Number</label>
+                <input type="text" class="form-input" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCard(this)">
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="form-label">Expiry Date</label>
+                  <input type="text" class="form-input" placeholder="MM / YY" maxlength="7" oninput="formatExpiry(this)">
+                </div>
+                <div>
+                  <label class="form-label">CVV</label>
+                  <input type="text" class="form-input" placeholder="•••" maxlength="4">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Donate Button -->
+          <button class="donate-submit" onclick="submitDonate()">
+            <span id="donate-btn-text">💚 Donate $50 Now</span>
+          </button>
+
+          <!-- Security note -->
+          <div class="flex items-center justify-center gap-4 mt-5">
+            <div class="flex items-center gap-2 text-xs text-gray-400">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2E7D4F" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              SSL Encrypted
+            </div>
+            <div class="flex items-center gap-2 text-xs text-gray-400">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2E7D4F" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              PCI Compliant
+            </div>
+            <div class="flex items-center gap-2 text-xs text-gray-400">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2E7D4F" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Instant Receipt
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIDEBAR — right 1/3 -->
+      <div class="space-y-6">
+
+        <!-- Summary card -->
+        <div class="reveal bg-white rounded-2xl p-6 card-shadow sticky top-24">
+          <h4 class="font-bold text-gray-900 mb-4">Donation Summary</h4>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-sm text-gray-500">Amount</span>
+            <span class="font-bold text-gray-900 text-lg" id="summary-amt">$50</span>
+          </div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-sm text-gray-500">Frequency</span>
+            <span class="text-sm text-gray-700" id="summary-freq">One-time</span>
+          </div>
+          <div class="flex items-center justify-between mb-5">
+            <span class="text-sm text-gray-500">Program</span>
+            <span class="text-sm text-gray-700">Where Most Needed</span>
+          </div>
+          <div class="rounded-xl p-4 mb-4" style="background:#F7F4ED;">
+            <p class="text-xs font-bold text-gray-700 mb-2">Your $50 will:</p>
+            <div id="impact-text" class="text-xs text-gray-600 leading-relaxed space-y-1">
+              <div>✅ Sponsor a child's education for 1 school term</div>
+              <div>✅ Provide school meals for 2 months</div>
+              <div>✅ Supply learning materials for a student</div>
+            </div>
+          </div>
+
+          <!-- Impact bar -->
+          <div class="mb-2">
+            <div class="flex justify-between text-xs text-gray-400 mb-2">
+              <span>Monthly Goal Progress</span>
+              <span id="goal-pct">62%</span>
+            </div>
+            <div class="impact-bar"><div class="impact-fill" id="impact-fill" style="width:62%"></div></div>
+            <p class="text-xs text-gray-400 mt-2">$18,600 raised of $30,000 goal</p>
+          </div>
+        </div>
+
+        <!-- Trust badges -->
+        <div class="reveal space-y-3">
+          <div class="trust-badge card-shadow">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2E7D4F" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <div><div class="text-xs font-bold text-gray-800">Verified Nonprofit</div><div class="text-xs text-gray-400">Registered & audited annually</div></div>
+          </div>
+          <div class="trust-badge card-shadow">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2E7D4F" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <div><div class="text-xs font-bold text-gray-800">100% Transparent</div><div class="text-xs text-gray-400">Full financial reporting</div></div>
+          </div>
+          <div class="trust-badge card-shadow">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6FBF4A" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+            <div><div class="text-xs font-bold text-gray-800">Award-Winning</div><div class="text-xs text-gray-400">NGO Excellence Award 2023</div></div>
+          </div>
+        </div>
+
+        <!-- Testimonial -->
+        <div class="reveal bg-white rounded-2xl p-5 card-shadow">
+          <div class="text-4xl leading-none mb-2" style="color:#e8f0eb;font-family:'Playfair Display',serif;">"</div>
+          <p class="text-gray-600 text-xs leading-relaxed -mt-2">My $50/month donation feels small, but knowing it sponsors a child's full school term makes it the most meaningful thing I do.</p>
+          <div class="flex items-center gap-2 mt-4">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=40&q=80" alt="" class="w-8 h-8 rounded-full object-cover">
+            <div><div class="text-xs font-bold text-gray-800">Sarah M.</div><div class="text-xs text-gray-400">Monthly Donor</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT LEVELS VISUAL -->
+<section class="py-16 px-5 md:px-8" style="background:white;">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-12">
+      <p class="reveal text-xs font-semibold tracking-widest uppercase mb-2" style="color:#2E7D4F;">See the Difference</p>
+      <h2 class="reveal shimmer-text text-3xl md:text-4xl font-bold mb-3">What Your Donation Does</h2>
+      <div class="reveal mx-auto w-16 h-1 rounded-full" style="background:linear-gradient(to right,#0F3F2E,#2E7D4F);"></div>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5 stagger">
+      <div class="reveal reveal-scale text-center p-6 rounded-2xl card-shadow" style="background:#F2EFE8;">
+        <div class="text-4xl mb-3 float-1">💧</div>
+        <div class="text-2xl font-bold mb-1" style="color:#0F3F2E;font-family:'Playfair Display',serif;">$25</div>
+        <div class="text-xs text-gray-500 leading-relaxed">Clean water for one family for an entire month</div>
+      </div>
+      <div class="reveal reveal-scale text-center p-6 rounded-2xl card-shadow" style="background:#F2EFE8;">
+        <div class="text-4xl mb-3 float-2">📚</div>
+        <div class="text-2xl font-bold mb-1" style="color:#0F3F2E;font-family:'Playfair Display',serif;">$50</div>
+        <div class="text-xs text-gray-500 leading-relaxed">One term of school sponsorship including supplies</div>
+      </div>
+      <div class="reveal reveal-scale text-center p-6 rounded-2xl card-shadow" style="background:#F2EFE8;">
+        <div class="text-4xl mb-3 float-1" style="animation-delay:1s">🏥</div>
+        <div class="text-2xl font-bold mb-1" style="color:#0F3F2E;font-family:'Playfair Display',serif;">$100</div>
+        <div class="text-xs text-gray-500 leading-relaxed">Full year of health insurance for a child</div>
+      </div>
+      <div class="reveal reveal-scale text-center p-6 rounded-2xl" style="background:linear-gradient(135deg,#0F3F2E,#1E5B3C);">
+        <div class="text-4xl mb-3 float-3">🌱</div>
+        <div class="text-2xl font-bold mb-1" style="color:#6FBF4A;font-family:'Playfair Display',serif;">$500</div>
+        <div class="text-xs text-gray-300 leading-relaxed">Funds a complete water well for a whole village</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS TRUST STRIP -->
+<section class="py-10" style="background:#F2EFE8;">
+  <div class="max-w-5xl mx-auto px-5 text-center mb-6">
+    <p class="text-xs text-gray-400 tracking-widest uppercase">Trusted By Our Global Partners</p>
+  </div>
+  <div class="partners-overflow">
+    <div class="partners-track">
+      <div class="partner-pill">UNICEF</div><div class="partner-pill">UNDP Tanzania</div><div class="partner-pill">African Dev. Bank</div>
+      <div class="partner-pill">Clinton Foundation</div><div class="partner-pill">Embrace Relief</div><div class="partner-pill">Time to Help UK</div>
+      <div class="partner-pill">REDESO</div><div class="partner-pill">Feza Schools</div><div class="partner-pill">ARO Australia</div><div class="partner-pill">KDI Tanzania</div>
+      <div class="partner-pill">UNICEF</div><div class="partner-pill">UNDP Tanzania</div><div class="partner-pill">African Dev. Bank</div>
+      <div class="partner-pill">Clinton Foundation</div><div class="partner-pill">Embrace Relief</div><div class="partner-pill">Time to Help UK</div>
+      <div class="partner-pill">REDESO</div><div class="partner-pill">Feza Schools</div><div class="partner-pill">ARO Australia</div><div class="partner-pill">KDI Tanzania</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background-color:#0E2A47;" class="text-white">
+  <div style="height:3px;background:linear-gradient(to right,#6FBF4A,#2F557F,#6FBF4A);"></div>
+  <div class="max-w-6xl mx-auto px-6 md:px-12 py-10 md:py-14">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12">
+
+      <!-- LEFT -->
+      <div class="flex flex-col gap-5">
+        <div class="flex items-center gap-4">
+          <div class="flex-shrink-0 w-16 h-16 rounded-full flex items-center justify-center float-1 overflow-hidden" style="background-color:#1C3F66;border:2px solid #6FBF4A;">
+            <img src="assets/images/mission-africa.png" alt="Mission Africa logo" class="w-full h-full object-cover">
+          </div>
+          <div>
+            <div class="font-bold text-white text-sm leading-snug" style="font-family:'Playfair Display',serif;">Mission Africa<br>Charitable Foundation</div>
+            <div class="text-xs tracking-wider mt-1" style="color:#6FBF4A;">Est. 2008</div>
+          </div>
+        </div>
+        <p class="text-xs leading-relaxed max-w-xs" style="color:#B7C3D6;">Mission Africa Charitable Foundation is dedicated to empowering communities across Africa through sustainable programs, education, and community development.</p>
+        <div class="space-y-2">
+          <div class="flex items-start gap-2 text-xs" style="color:#B7C3D6;">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" class="mt-0.5 flex-shrink-0"><path d="M8 1C5.24 1 3 3.24 3 6c0 4.25 5 9 5 9s5-4.75 5-9c0-2.76-2.24-5-5-5zm0 6.75A1.75 1.75 0 1 1 8 4.25a1.75 1.75 0 0 1 0 3.5z" fill="#2F557F"/></svg>
+            Dar-es-Salaam, Tanzania
+          </div>
+          <div class="flex items-center gap-2 text-xs" style="color:#B7C3D6;">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" class="flex-shrink-0"><rect x="1" y="3" width="14" height="10" rx="1.5" stroke="#2F557F" stroke-width="1.2"/><path d="M1 4l7 5 7-5" stroke="#2F557F" stroke-width="1.2" stroke-linecap="round"/></svg>
+            <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="b8d1d6ded7f8d5d1cbcbd1d7d6d9decad1dbd996d7cadf">[email&#160;protected]</a>
+          </div>
+          <div class="flex items-center gap-2 text-xs" style="color:#B7C3D6;">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" class="flex-shrink-0"><path d="M3 2h2.5l1 3.5-1.5 1a9 9 0 0 0 4 4l1-1.5L13.5 10v2.5A1 1 0 0 1 12.5 13C6 13 2 7.5 2 3a1 1 0 0 1 1-1z" stroke="#2F557F" stroke-width="1.2" fill="none"/></svg>
+            +255 000 000 000
+          </div>
+        </div>
+      </div>
+
+      <!-- MIDDLE -->
+      <div>
+        <h4 class="font-bold text-sm mb-3 tracking-widest uppercase" style="font-family:'Playfair Display',serif;color:#6FBF4A;">Quick Links</h4>
+        <div class="mb-5 w-10 h-0.5" style="background:linear-gradient(to right,#6FBF4A,#2F557F);"></div>
+        <ul class="space-y-3">
+          <li><a href="index.html" style="color:#B7C3D6;" class="text-xs flex items-center gap-2 hover:text-white transition-colors"><span style="color:#6FBF4A;font-size:16px;line-height:1;">›</span> Home</a></li>
+          <li><a href="about.html" style="color:#B7C3D6;" class="text-xs flex items-center gap-2 hover:text-white transition-colors"><span style="color:#6FBF4A;font-size:16px;line-height:1;">›</span> About Us</a></li>
+          <li><a href="programs.html" style="color:#B7C3D6;" class="text-xs flex items-center gap-2 hover:text-white transition-colors"><span style="color:#6FBF4A;font-size:16px;line-height:1;">›</span> Our Programs</a></li>
+          <li><a href="events.html" style="color:#B7C3D6;" class="text-xs flex items-center gap-2 hover:text-white transition-colors"><span style="color:#6FBF4A;font-size:16px;line-height:1;">›</span> Events</a></li>
+          <li><a href="news.html" style="color:#B7C3D6;" class="text-xs flex items-center gap-2 hover:text-white transition-colors"><span style="color:#6FBF4A;font-size:16px;line-height:1;">›</span> Blog</a></li>
+          <li><a href="volunteer.html" style="color:#B7C3D6;" class="text-xs flex items-center gap-2 hover:text-white transition-colors"><span style="color:#6FBF4A;font-size:16px;line-height:1;">›</span> Volunteer</a></li>
+          <li><a href="donate.html" style="color:#B7C3D6;" class="text-xs flex items-center gap-2 hover:text-white transition-colors"><span style="color:#6FBF4A;font-size:16px;line-height:1;">›</span> Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- RIGHT -->
+      <div>
+        <h4 class="font-bold text-sm mb-3 tracking-widest uppercase" style="font-family:'Playfair Display',serif;color:#6FBF4A;">Get Involved</h4>
+        <div class="mb-5 w-10 h-0.5" style="background:linear-gradient(to right,#6FBF4A,#2F557F);"></div>
+        <ul class="space-y-3 mb-8">
+          <li><a href="donate.html" style="color:#B7C3D6;" class="text-xs flex items-center gap-2 hover:text-white transition-colors"><span style="color:#6FBF4A;font-size:16px;line-height:1;">›</span> Donate Now</a></li>
+          <li><a href="volunteer.html" style="color:#B7C3D6;" class="text-xs flex items-center gap-2 hover:text-white transition-colors"><span style="color:#6FBF4A;font-size:16px;line-height:1;">›</span> Volunteer With Us</a></li>
+          <li><a href="programs.html" style="color:#B7C3D6;" class="text-xs flex items-center gap-2 hover:text-white transition-colors"><span style="color:#6FBF4A;font-size:16px;line-height:1;">›</span> Partner Programs</a></li>
+          <li><a href="donate.html" style="color:#B7C3D6;" class="text-xs flex items-center gap-2 hover:text-white transition-colors"><span style="color:#6FBF4A;font-size:16px;line-height:1;">›</span> Sponsorship</a></li>
+        </ul>
+        <p class="text-xs font-semibold tracking-widest uppercase mb-3" style="color:#6FBF4A;">Follow Us</p>
+        <div class="flex items-center gap-2">
+          <a href="#" title="Facebook" class="w-8 h-8 rounded-full flex items-center justify-center transition-all hover:scale-110" style="background:#1C3F66;border:1px solid #1C3F66;color:#B7C3D6;" onmouseover="this.style.borderColor='#6FBF4A';this.style.color='#6FBF4A';" onmouseout="this.style.borderColor='#1C3F66';this.style.color='#B7C3D6';"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" title="X" class="w-8 h-8 rounded-full flex items-center justify-center transition-all hover:scale-110" style="background:#1C3F66;border:1px solid #1C3F66;color:#B7C3D6;" onmouseover="this.style.borderColor='#6FBF4A';this.style.color='#6FBF4A';" onmouseout="this.style.borderColor='#1C3F66';this.style.color='#B7C3D6';"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          <a href="#" title="Instagram" class="w-8 h-8 rounded-full flex items-center justify-center transition-all hover:scale-110" style="background:#1C3F66;border:1px solid #1C3F66;color:#B7C3D6;" onmouseover="this.style.borderColor='#6FBF4A';this.style.color='#6FBF4A';" onmouseout="this.style.borderColor='#1C3F66';this.style.color='#B7C3D6';"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="#" title="LinkedIn" class="w-8 h-8 rounded-full flex items-center justify-center transition-all hover:scale-110" style="background:#1C3F66;border:1px solid #1C3F66;color:#B7C3D6;" onmouseover="this.style.borderColor='#6FBF4A';this.style.color='#6FBF4A';" onmouseout="this.style.borderColor='#1C3F66';this.style.color='#B7C3D6';"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="#" title="YouTube" class="w-8 h-8 rounded-full flex items-center justify-center transition-all hover:scale-110" style="background:#1C3F66;border:1px solid #1C3F66;color:#B7C3D6;" onmouseover="this.style.borderColor='#6FBF4A';this.style.color='#6FBF4A';" onmouseout="this.style.borderColor='#1C3F66';this.style.color='#B7C3D6';"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.96-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#0E2A47"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3" style="border-top:1px solid #1C3F66;">
+      <p class="text-xs text-center sm:text-left" style="color:#B7C3D6;">&copy; 2024 Mission Africa Charitable Foundation. All rights reserved.</p>
+      <div class="flex items-center gap-4 text-xs" style="color:#B7C3D6;">
+        <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+        <span style="color:#1C3F66;">·</span>
+        <a href="#" class="hover:text-white transition-colors">Terms of Use</a>
+        <span style="color:#1C3F66;">·</span>
+        <a href="#" class="hover:text-white transition-colors">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── Scroll progress & back to top ──
+const prog=document.getElementById('scroll-progress');
+const btt=document.getElementById('back-to-top');
+window.addEventListener('scroll',()=>{
+  const pct=(window.scrollY/(document.body.scrollHeight-window.innerHeight))*100;
+  prog.style.width=pct+'%';
+  btt.classList.toggle('show',window.scrollY>400);
+});
+
+// ── Reveal observer ──
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+document.querySelectorAll('.stagger').forEach(c=>{c.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i*.12)+'s';});});
+
+// ── Hamburger ──
+const hamburger=document.querySelector('.hamburger');
+const mobileMenu=document.getElementById('mobile-menu');
+const nav=document.querySelector('nav');
+
+function setMobileMenuState(isOpen){
+  if(!hamburger||!mobileMenu)return;
+  const navHeight=nav?nav.offsetHeight:72;
+  mobileMenu.style.top=navHeight+'px';
+  mobileMenu.style.maxHeight='calc(100vh - '+navHeight+'px)';
+  mobileMenu.classList.toggle('open',isOpen);
+  document.body.classList.toggle('menu-open',isOpen);
+
+  const spans=hamburger.querySelectorAll('span');
+  if(isOpen){
+    spans[0].style.transform='translateY(7px) rotate(45deg)';
+    spans[1].style.opacity='0';
+    spans[2].style.transform='translateY(-7px) rotate(-45deg)';
+  }else{
+    spans[0].style.transform='';
+    spans[1].style.opacity='1';
+    spans[2].style.transform='';
+  }
+}
+
+if(hamburger&&mobileMenu){
+  hamburger.addEventListener('click',()=>{
+    setMobileMenuState(!mobileMenu.classList.contains('open'));
+  });
+
+  mobileMenu.querySelectorAll('a').forEach(link=>{
+    link.addEventListener('click',()=>setMobileMenuState(false));
+  });
+
+  document.addEventListener('click',(e)=>{
+    if(!mobileMenu.contains(e.target)&&!hamburger.contains(e.target)){
+      setMobileMenuState(false);
+    }
+  });
+
+  window.addEventListener('resize',()=>{
+    if(window.innerWidth>768)setMobileMenuState(false);
+  });
+}
+
+// ── Donation state ──
+let currentAmt = 50;
+let currentFreq = 'once';
+
+// Impact descriptions per amount
+const impactMap = {
+  25:  ['💧 Clean water for one family for a full month','🌿 Hygiene supplies for 2 children','🏠 Water purification tablets x30'],
+  50:  ['✅ Sponsor a child\'s education for 1 school term','🍱 School meals for 2 months','📖 Learning materials for a student'],
+  100: ['🏥 Full year of health insurance for a child','💊 Medical check-ups x4 for a family','🧴 Hygiene and wellness supplies'],
+  250: ['🍱 Monthly food pack for a family of 5 for 3 months','🌱 Agricultural seeds for a farmer','👩 Women\'s skills training slot'],
+  500: ['🏗️ Contributes to a community water well','💧 Clean water for 50 families','🌍 Funds 1 month of a field officer'],
+  1000:['🌍 Transforms a full village water supply','📚 Educates 10 children for a term','🏥 Health care for 30 families'],
+};
+
+function selectAmt(el) {
+  document.querySelectorAll('.amt-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('custom-amt').value='';
+  currentAmt=parseInt(el.dataset.amount);
+  updateSummary();
+}
+
+function onCustomAmt(el) {
+  document.querySelectorAll('.amt-btn').forEach(b=>b.classList.remove('active'));
+  currentAmt=parseInt(el.value)||0;
+  updateSummary();
+}
+
+function setFreq(f) {
+  currentFreq=f;
+  document.querySelectorAll('.freq-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('freq-'+f).classList.add('active');
+  const notes={once:'One-time gift — every dollar goes directly to the field.',monthly:'Monthly giving creates sustained, long-term impact.',annual:'Annual pledge with a bonus 5% impact multiplier.'};
+  document.getElementById('freq-note').textContent=notes[f];
+  const labels={once:'One-time',monthly:'Monthly',annual:'Annual'};
+  document.getElementById('summary-freq').textContent=labels[f];
+  updateSummary();
+}
+
+function updateSummary() {
+  const display=currentAmt?'$'+currentAmt.toLocaleString():'$0';
+  document.getElementById('summary-amt').textContent=display;
+  document.getElementById('donate-btn-text').textContent='💚 Donate '+display+(currentFreq==='monthly'?' / mo':currentFreq==='annual'?' / yr':'')+' Now';
+  // Impact text
+  const key=Object.keys(impactMap).map(Number).sort((a,b)=>a-b).reduce((acc,k)=>currentAmt>=k?k:acc,25);
+  const lines=impactMap[key]||impactMap[25];
+  document.getElementById('impact-text').innerHTML=lines.map(l=>`<div>${l}</div>`).join('');
+  // Progress bar – simulate
+  const pct=Math.min(Math.round(62+(currentAmt/1000)*10),100);
+  document.getElementById('goal-pct').textContent=pct+'%';
+  document.getElementById('impact-fill').style.width=pct+'%';
+}
+
+function selectPay(el) {
+  document.querySelectorAll('.pay-method').forEach(m=>m.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function formatCard(el) {
+  let v=el.value.replace(/\D/g,'').replace(/(.{4})/g,'$1 ').trim();
+  el.value=v;
+}
+function formatExpiry(el) {
+  let v=el.value.replace(/\D/g,'');
+  if(v.length>=2) v=v.slice(0,2)+' / '+v.slice(2);
+  el.value=v;
+}
+
+function submitDonate() {
+  if(currentAmt<=0){alert('Please select or enter a donation amount.');return;}
+  document.getElementById('success-modal').classList.add('show');
+}
+
+// Program radio styling
+document.querySelectorAll('input[name="program"]').forEach(radio=>{
+  radio.addEventListener('change',()=>{
+    document.querySelectorAll('label.pay-method').forEach(l=>l.classList.remove('active'));
+    radio.closest('label').classList.add('active');
+  });
+});
+
+// Init
+updateSummary();
+</script>
+</body>
+</html>
